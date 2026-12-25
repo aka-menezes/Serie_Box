@@ -1,0 +1,473 @@
+
+/* =================================
+   CONFIGURAÇÕES GERAIS
+================================= */
+
+body {
+    margin: 0;
+    background-color: rgb(20, 20, 20);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    /* Ocultar barra de rolagem */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+/* =================================
+   CABEÇALHO
+================================= */
+
+header {
+    background-color: rgb(39, 39, 39);
+    padding-top: 2px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 100px;
+}
+
+header h1 {
+    font-size: 30px;
+    text-align: left;
+    margin-left: 24px;
+    color: red;
+}
+
+header input {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    border: solid rgba(255, 0, 0, 0.548);
+    border-radius: 10px;
+    font-size: 18px;
+    width: 400px;
+    height: 30px;
+    background-color: black;
+    transition: 0.3s ease;
+    margin-left: auto;
+    margin-right: 20px;
+    color: white;
+    padding-left: 10px;
+}
+
+header input:hover {
+    border: solid rgb(255, 0, 0);
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, 0.9),
+        0 0 30px rgba(255, 0, 0, 0.6),
+        0 0 60px rgba(255, 0, 0, 0.3);
+}
+
+/* =================================
+   CONTAINER DOS CARDS
+================================= */
+
+.container-geral {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 0 auto;
+    gap: 2px;
+}
+
+/* =================================
+   CARDS
+================================= */
+
+.card {
+    width: 300px;
+    height: 420px;
+    margin-bottom: 26px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.container-front,
+.container-back {
+    position: absolute;
+    inset: 0;
+    border: solid rgba(255, 0, 0, 0.548);
+    border-radius: 5%;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.container-back {
+    transform: rotateY(180deg);
+    background-color: #111;
+    color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: 420px;
+    margin-left: -20px;
+}
+
+.container-back:hover {
+    border: solid rgb(180, 0, 0);
+    box-shadow:
+        0 0 12px rgba(180, 0, 0, 0.9),
+        0 0 30px rgba(180, 0, 0, 0.6),
+        0 0 60px rgba(180, 0, 0, 0.3);
+}
+
+.container-front {
+    position: relative;
+    margin-bottom: 26px;
+    margin-left: 20px;
+    width: 300px;
+    height: 420px;
+    border: solid rgba(255, 0, 0, 0.548);
+    border-radius: 5%;
+    overflow: hidden;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.container-front img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.container-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.25));
+    opacity: 0;
+    transition: 0.3s ease;
+    pointer-events: none;
+}
+
+.container-front:hover {
+    border: solid rgb(180, 0, 0);
+    box-shadow:
+        0 0 12px rgba(180, 0, 0, 0.9),
+        0 0 30px rgba(180, 0, 0, 0.6),
+        0 0 60px rgba(180, 0, 0, 0.3);
+}
+
+/* =================================
+   INFORMAÇÕES DAS SÉRIES
+================================= */
+
+.info-serie {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    color: white;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+.info-serie h2 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    color: red;
+}
+
+.info-serie p {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+}
+
+.info-serie span {
+    font-size: 14px;
+    color: rgb(211, 211, 211);
+}
+
+.info-serie input {
+    display: block;
+    background-color: red;
+    width: 90%;
+    height: 36px;
+    border: solid rgba(255, 0, 0, 0.548);
+    border-radius: 10px;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.info-serie input:hover {
+    border: solid rgb(180, 0, 0);
+    box-shadow:
+        0 0 12px rgba(255, 0, 0, 0.9),
+        0 0 30px rgba(255, 0, 0, 0.671),
+        0 0 60px rgba(255, 0, 0, 0.397);
+}
+
+.info-serie svg {
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color: yellow;
+}
+
+.estrelas {
+    display: flex;
+    margin-top: -10px;
+    gap: 5px;
+}
+
+.botao {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container-front:hover::after {
+    opacity: 1;
+}
+
+.container-front:hover .info-serie {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   STREAMINGS
+================================= */
+
+.container-streamers {
+    display: flex;
+    background-color: #313131;
+    width: 100%;
+    height: 40px;
+    border: solid transparent;
+    border-radius: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.titulo-str {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.netflix {
+    margin-left: 10px;
+    font-size: 20px;
+    color: red;
+}
+
+.paramount {
+    font-size: 20px;
+    color: rgb(57, 57, 241);
+}
+
+.clarotv {
+    margin-left: 10px;
+    width: 180px;
+    font-size: 20px;
+    color: rgb(226, 29, 29);
+}
+
+.prime {
+    margin-left: 10px;
+    width: 180px;
+    font-size: 20px;
+    color: rgb(66, 66, 247);
+}
+
+.mercadolivre {
+    margin-left: 10px;
+    width: 180px;
+    font-size: 20px;
+    color: yellow;
+}
+
+.hbomax {
+    margin-left: 10px;
+    width: 180px;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+}
+
+.container-streamers h3 {
+    width: 100%;
+    text-align: right;
+    font-size: 24px;
+}
+
+/* =================================
+   RESPONSIVIDADE - NOTEBOOKS
+================================= */
+
+@media screen and (max-width: 1500px) {
+    .container-geral {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        justify-items: center;
+        gap: 20px;
+    }
+}
+
+/* =================================
+   RESPONSIVIDADE - TELAS MÉDIAS
+================================= */
+
+@media screen and (max-width: 1150px) {
+    .container-geral {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =================================
+   RESPONSIVIDADE - TABLETS
+================================= */
+
+@media screen and (max-width: 850px) {
+    .container-geral {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 15px;
+    }
+
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header input {
+        max-width: 400px;
+        width: 100%;
+    }
+}
+
+/* =================================
+   RESPONSIVIDADE - CELULARES
+================================= */
+
+@media screen and (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        gap: 12px;
+        margin-bottom: 40px;
+    }
+
+    header h1 {
+        margin: 0;
+    }
+
+    header input {
+        width: 100%;
+        max-width: 400px;
+        box-sizing: border-box;
+        margin: 0;
+    }
+
+    .container-geral {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 0 12px;
+        gap: 20px;
+    }
+
+    .card {
+        width: min(300px, calc(100vw - 32px));
+        height: auto;
+        aspect-ratio: 5 / 7;
+        margin: 0 auto 20px;
+    }
+
+    .card-inner {
+        width: 100%;
+        height: 100%;
+    }
+
+    .container-front,
+    .container-back {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .container-front {
+        position: absolute;
+        inset: 0;
+    }
+
+    .container-front img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .container-back {
+        padding: 15px;
+    }
+
+    .container-streamers {
+        min-width: 0;
+    }
+
+    .container-streamers h3 {
+        font-size: 18px;
+    }
+}
+
+/* =================================
+   CELULARES MUITO ESTREITOS
+================================= */
+
+@media screen and (max-width: 350px) {
+    .container-geral {
+        padding: 0 8px;
+    }
+
+    .container-back {
+        padding: 12px;
+    }
+
+    .container-streamers {
+        flex-wrap: wrap;
+    }
+
+    .info-serie h2 {
+        font-size: 21px;
+    }
+}
+
+/* OCULTAR TODAS AS BARRAS DE ROLAGEM */
+
+html,
+body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+    background: transparent !important;
+}
